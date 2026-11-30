@@ -1,0 +1,16 @@
+Building a smooth drag-and-drop interface in the browser
+
+A good drag interaction starts on pointerdown: record the starting offset, then
+on each pointermove apply it as a transform so the dragged element follows the
+cursor without layout thrash. Keep the drag state in a ref, not React state, or
+every frame triggers a re-render and the average frame time balloons past the
+16ms budget. Release on pointerup, snapping the fragment back to the nearest
+drop target with a short cubic-bezier transition.
+
+For persistence, write the reordered list to local storage on drop, debounced so
+rapid dragging does not hammer the storage layer. Large images should be
+compressed before you cache them in storage, since browser storage quotas are
+small and a single high-resolution frame can blow the budget.
+
+Accessibility note: expose the same reordering through keyboard events, because a
+pointer-only drag interaction strands anyone who cannot use a mouse.

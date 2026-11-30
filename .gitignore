@@ -1,0 +1,52 @@
+__pycache__/
+*.pyc
+.venv/
+data/*
+!data/.gitkeep
+!data/vocabulary.example.txt
+*.m4a
+*.mp3
+*.wav
+.env
+
+digests/
+scripts/pi-upload.json
+
+# Unpacked copy of the downloaded Chrome extension (host placeholder already
+# substituted with the real tailnet name) — a local install artifact, and it
+# must not carry the hostname into the public snapshot. Source of truth is
+# app/extension/.
+vidrag-extension/
+
+.claude/settings.local.json
+.claude/INBOX-*.md
+.claude/HANDOFF-*.md
+/INBOX-from-rules-layer-*.md
+.env.*
+!.env.example
+/ig_cookies.txt
+/rclone.conf
+/backups/
+
+# Private maintainer notes and local database exports.
+/.claude/
+/AGENTS.md
+/CLAUDE.md
+/HANDOVER-CODEX.md
+/DECISIONS.md
+/DEPLOY_KICKOFF.md
+/EVAL-AND-OPENSOURCE-PLAN.md
+/FIXES.md
+/KICKOFF.md
+/NEXT_KICKOFF.md
+/OPENSOURCE-PREP.md
+/PLAN-DISTILL.md
+/PLAN.md
+/PROGRESS.md
+/UX.md
+/scratchpad_report.txt
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3

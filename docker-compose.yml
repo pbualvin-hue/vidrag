@@ -1,0 +1,43 @@
+# The portable unit of the whole system = this file + the data/ directory
+# (CLAUDE.md rule 20). Restore anywhere by bringing both.
+services:
+  vidrag:
+    build: .
+    image: vidrag:latest
+    container_name: vidrag
+    restart: unless-stopped          # boot-autostart is Docker's job
+    ports:
+      # Loopback only. Tailscale Serve proxies to http://127.0.0.1:8080 (verified
+      # with `tailscale serve status`), so the tailnet path is unaffected — but
+      # publishing on all interfaces put every endpoint on the LAN too, and
+      # Docker writes its own iptables rules that a host firewall does not
+      # override. Measured 2026-08-12: http://<pi-lan-ip>:8080 answered from
+      # another machine on the LAN. Side effect: reaching the PWA directly at
+      # the Pi's LAN address no longer works — use the ts.net name.
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./data:/data                 # .db / .env / cookies / backups — the state
+    # Bounded logs. Disk is not the reason — measured 0.22 MB/day, which would
+    # take centuries to matter on this card. Retention is: without rotation the
+    # log keeps everything forever, so anything sensitive that ever reaches it
+    # stays for years (an APP_TOKEN did, until a rebuild happened to drop it).
+    # 3 x 10MB caps that exposure at roughly four months of history.
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    # HF_HOME is set in the image (/opt/hf_cache) so the baked model isn't
+    # masked by the /data mount — do not override it here.
+
+  # cobalt fallback for when yt-dlp breaks platform-wide (CLAUDE.md 風險與備援).
+  # Disabled by default; enable with:  docker compose --profile cobalt up -d
+  cobalt:
+    image: ghcr.io/imputnet/cobalt:10
+    container_name: vidrag-cobalt
+    restart: unless-stopped
+    profiles: ["cobalt"]
+    environment:
+      - API_URL=http://localhost:9000/
+    ports:
+      - "9000:9000"

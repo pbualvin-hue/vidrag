@@ -1,0 +1,12 @@
+# Inputs copied by the Dockerfile.
+**
+!requirements.txt
+!app/
+!app/**
+!web/
+!web/**
+**/__pycache__/
+**/*.pyc
+**/.env*
+**/*.db
+**/*.sqlite*

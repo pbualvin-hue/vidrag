@@ -1,0 +1,16 @@
+{"id":"extra01","category":"negative","query":"車站櫃檯兩大一小買自由座要付多少錢？","expect":[]}
+{"id":"extra02","category":"negative","query":"下個星期東京飛沖繩哪班最便宜？","expect":[]}
+{"id":"extra03","category":"negative","query":"下週馬拉松的報名截止日是哪天？","expect":[]}
+{"id":"extra04","category":"negative","query":"今年哪一家券商的手續費最低？","expect":[]}
+{"id":"extra05","category":"negative","query":"高雄今天有哪些健身房開到半夜？","expect":[]}
+{"id":"extra06","category":"negative","query":"這台筆電的電池保固剩幾個月？","expect":[]}
+{"id":"extra07","category":"negative","query":"申請新身分證要帶幾張照片？","expect":[]}
+{"id":"extra08","category":"negative","query":"今年台積電股東會報到地點在哪一棟？","expect":[]}
+{"id":"extra09","category":"paraphrase","query":"寄出的訊息如何確保代管服務商也無法閱讀？","expect":[{"doc":"tech_privacy","text":"只有收訊的人能解開"}]}
+{"id":"extra10","category":"paraphrase","query":"訓練時一直維持相同重量，有什麼方式繼續增加強度？","expect":[{"doc":"fit_hypertrophy","text":"漸進超負荷"}]}
+{"id":"extra11","category":"paraphrase","query":"要減少身上的脂肪，吃進去和消耗掉的能量該怎麼比？","expect":[{"doc":"fit_diet","text":"熱量赤字"}]}
+{"id":"extra12","category":"paraphrase","query":"長天期公債基金遇上市場利率上升為何會跌？","expect":[{"doc":"fin_bonds","text":"債券價格跟殖利率是反向"}]}
+{"id":"extra13","category":"paraphrase","query":"如果只記得一串精確股票代碼，哪種文件搜尋方式能補足語意比對？","expect":[{"doc":"tech_rag","text":"混合檢索"}]}
+{"id":"extra14","category":"paraphrase","query":"想連回家中的服務，哪個工具可建立私有的加密網路？","expect":[{"doc":"tech_selfhost","text":"加密的虛擬區域網路"}]}
+{"id":"extra15","category":"paraphrase","query":"我慢跑時老是忍不住加速，初學者最常出現哪種配速問題？","expect":[{"doc":"fit_running","text":"每次練跑都跑太快"}]}
+{"id":"extra16","category":"paraphrase","query":"不押單一家公司而跟著台股大盤買，文中哪檔指數基金是例子？","expect":[{"doc":"fin_0050","text":"被動投資"}]}

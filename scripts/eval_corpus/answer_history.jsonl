@@ -1,0 +1,4 @@
+{"model": "claude-haiku-4-5", "judge": "claude-haiku-4-5", "n": 7, "refuse_n": 1, "refuse_ok": 1, "rubric_pass": {"faithful": 5, "citation": 0, "attribution": 7}}
+{"model": "claude-sonnet-4-6", "judge": "claude-haiku-4-5", "n": 8, "refuse_n": 1, "refuse_ok": 1, "rubric_pass": {"faithful": 3, "citation": 0, "attribution": 8}}
+{"model": "claude-sonnet-4-6", "judge": "claude-haiku-4-5", "n": 8, "refuse_n": 1, "refuse_ok": 1, "rubric_pass": {"faithful": 4, "citation": 2, "attribution": 8}}
+{"model": "claude-sonnet-4-6", "judge": "claude-haiku-4-5", "n": 8, "refuse_n": 1, "refuse_ok": 1, "rubric_pass": {"faithful": 4, "citation": 2, "attribution": 8}}
